@@ -20,7 +20,7 @@ export default function AddLearningGoal({
       await createGoalMutation.mutateAsync({
         communityId: selectedCommunityId,
         title: newGoalText.slice(0, 100),
-        
+        description: newGoalText,
         tags: [],
       });
       setNewGoalText("");
