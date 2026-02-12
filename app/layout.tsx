@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
-import { ClerkProvider, SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import { Button } from "@/components/ui/button";
+import { ClerkProvider } from "@clerk/nextjs";
 import Header from "@/components/layout/header";
+import { Toaster } from "@/components/ui/sonner";
 import Footer from "@/components/layout/footer";
 import Background from "@/components/landing/background";
-
+import { QueryProvider } from "@/components/providers/query-providers";
 
 const outfitfont = Outfit({
   subsets: ["latin"],
 });
-
 
 export const metadata: Metadata = {
   title: "Devs Net",
@@ -20,21 +19,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <ClerkProvider>
-    <html lang="en">
-      <body
-        className={` ${outfitfont.className} antialiased`}
-        > 
-        <Background/>
-        <Header/>
-          {children}
-          <Footer/>
-      </body>
-    </html>
+      <html lang="en">
+        <body className={`${outfitfont.className} antialiased`}>
+          <QueryProvider>
+            <Background />
+            <Header />
+            {children}
+            <Footer />
+          </QueryProvider>
+        </body>
+      </html>
     </ClerkProvider>
   );
 }
